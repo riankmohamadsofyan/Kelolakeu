@@ -1,0 +1,6 @@
+{
+  "name": "KelolaKeu",
+  "description": "Aplikasi keuangan pribadi modern berbasis PWA untuk mengelola multi-rekening, dompet tunai, patungan kolektif, cicilan, dan laporan arus kas otomatis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

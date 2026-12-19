@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    background-color: #dceaf7;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #dceaf7;
+    background-image:
+      url("/batik-wm-left.png"),
+      url("/batik-wm-wide.png"),
+      radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.15) 0%, transparent 38%),
+      radial-gradient(circle at 75% 88%, rgba(37, 99, 235, 0.14) 0%, transparent 45%),
+      linear-gradient(155deg, #d5e6f6 0%, #e6f0fa 48%, #d4e9ef 100%);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: left -24px top 120px, right -28px bottom 72px, center, center, center, center;
+    background-size: 210px auto, 300px auto, cover, cover, cover, cover;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Transparent Mega Mendung Batik Surface Accents (from user-provided motif) */
+.batik-card {
+  background-color: rgba(245, 250, 255, 0.88);
+  background-image:
+    url("/batik-wm-wide.png"),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 244, 253, 0.8) 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right -14px bottom -12px, center;
+  background-size: 155px auto, cover;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(178, 210, 236, 0.86);
+  box-shadow: 0 3px 16px rgba(11, 59, 105, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.batik-card-amber {
+  background-color: rgba(255, 251, 235, 0.88);
+  background-image:
+    url("/batik-wm-center.png"),
+    linear-gradient(145deg, rgba(255, 252, 238, 0.92) 0%, rgba(254, 243, 199, 0.74) 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right -10px bottom -10px, center;
+  background-size: 148px auto, cover;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(245, 200, 110, 0.78);
+  box-shadow: 0 3px 14px rgba(180, 83, 9, 0.06);
+}
+
+.batik-hero {
+  background-image:
+    url("/batik-wm-hero.png"),
+    url("/batik-wm-right.png"),
+    linear-gradient(135deg, #092c50 0%, #0d5072 52%, #0f766e 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: right -18px bottom -14px, left -18px top -10px, center;
+  background-size: 210px auto, 130px auto, cover;
+}
+
+.batik-sidebar {
+  background-color: rgba(244, 249, 255, 0.9);
+  background-image:
+    url("/batik-wm-round.png"),
+    url("/batik-wm-left.png"),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(229, 242, 253, 0.85) 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: left -16px bottom 64px, right -24px top 120px, center;
+  background-size: 135px auto, 120px auto, cover;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Splash Screen smooth GPU animations */
+@keyframes splashLogoIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashGlowPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes splashBarFill {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.splash-logo-in {
+  animation: splashLogoIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-text-in {
+  opacity: 0;
+  animation: splashTextIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+.splash-glow {
+  animation: splashGlowPulse 2.8s ease-in-out infinite;
+}
+
+.splash-bar {
+  animation: splashBarFill 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo-in,
+  .splash-text-in,
+  .splash-glow,
+  .splash-bar {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
